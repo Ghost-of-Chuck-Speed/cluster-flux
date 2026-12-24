@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smtp-relay
+  namespace: smtp-relay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smtp-relay
+  template:
+    metadata:
+      labels:
+        app: smtp-relay
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-creds
+      containers:
+        - name: smtp-relay
+          image: docker.io/chuckspeed/smtp-relay:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 2525
+          envFrom:
+            - secretRef:
+                name: smtp-relay-secret
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

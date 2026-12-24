@@ -1,0 +1,81 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rocketchat
+  namespace: flux-system
+spec:
+  interval: 1h
+  releaseName: rocketchat
+  targetNamespace: rocketchat
+  dependsOn:
+    - name: rocketchat-nats
+  install:
+    createNamespace: true
+  upgrade:
+    remediation:
+      retries: 3
+  chart:
+    spec:
+      chart: rocketchat
+      version: '>=7.1.0 <8.0.0'
+      sourceRef:
+        kind: HelmRepository
+        name: rocketchat
+        namespace: flux-system
+  valuesFrom:
+    - kind: Secret
+      name: rocketchat-mongodb-credentials
+      valuesKey: externalMongodbUrl
+      targetPath: externalMongodbUrl
+    - kind: Secret
+      name: rocketchat-mongodb-credentials
+      valuesKey: externalMongodbOplogUrl
+      targetPath: externalMongodbOplogUrl
+    - kind: Secret
+      name: rocketchat-instance-config
+      valuesKey: host
+      targetPath: host
+  values:
+    image:
+      repository: docker.io/rocketchat/rocket.chat
+      tag: "9.1.2"
+      pullPolicy: Always
+    imagePullSecrets:
+      - name: dockerhub-creds
+    ingress:
+      enabled: true
+      ingressClassName: traefik
+    smtp:
+      enabled: true
+      host: smtp-relay.smtp-relay.svc.cluster.local
+      port: 2525
+    extraEnv:
+      - name: REDIS_URL
+        value: "redis://redis.redis.svc.cluster.local:6379/0"
+    microservices:
+      account:
+        image:
+          repository: docker.io/rocketchat/account-service
+      authorization:
+        image:
+          repository: docker.io/rocketchat/authorization-service
+      ddpStreamer:
+        image:
+          repository: docker.io/rocketchat/ddp-streamer-service
+      presence:
+        image:
+          repository: docker.io/rocketchat/presence-service
+      streamhub:
+        image:
+          repository: docker.io/rocketchat/stream-hub-service
+    mongodb:
+      enabled: false
+    nats:
+      enabled: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: 800m
+        memory: 1536Mi

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rocket-pal
+  namespace: rocket-pal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rocket-pal
+  template:
+    metadata:
+      labels:
+        app: rocket-pal
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-creds
+      containers:
+        - name: rocket-pal
+          image: docker.io/chuckspeed/rocket-pal:v1.0.1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: rocket-pal-config
+            - secretRef:
+                name: rocket-pal-secret
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 30
