@@ -38,6 +38,23 @@ spec:
     spec:
       template:
         spec:
+          initContainers:
+            - name: mongod-posthook
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 100Mi
+                limits:
+                  cpu: 200m
+                  memory: 200Mi
+            - name: mongodb-agent-readinessprobe
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 100Mi
+                limits:
+                  cpu: 200m
+                  memory: 200Mi
           containers:
             - name: mongod
               resources:
