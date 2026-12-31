@@ -7,9 +7,12 @@ spec:
   interval: 1h
   releaseName: metrics-server
   targetNamespace: kube-system
-  upgrade:
+  install:
     remediation:
       retries: 3
+  upgrade:
+    remediation:
+      retries: 5
   chart:
     spec:
       chart: metrics-server

@@ -10,10 +10,12 @@ spec:
   install:
     crds: CreateReplace
     createNamespace: true
+    remediation:
+      retries: 3
   upgrade:
     crds: CreateReplace
     remediation:
-      retries: 3
+      retries: 5
   chart:
     spec:
       chart: community-operator
