@@ -11,12 +11,12 @@ spec:
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
 metadata:
-  name: rocketchat-errors
+  name: rocketchat
   namespace: flux-system
 spec:
   providerRef:
     name: rocketchat
-  eventSeverity: error
+  eventSeverity: info
   eventMetadata:
     cluster: production
   eventSources:
