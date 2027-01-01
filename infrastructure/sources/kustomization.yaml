@@ -7,4 +7,3 @@ resources:
   - rocketchat.yaml
   - rocketchat-notifications.yaml
   - traefik.yaml
-  - rocketchat-notifications.yaml
