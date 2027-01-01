@@ -5,4 +5,5 @@ resources:
   - mongodb.yaml
   - nats.yaml
   - rocketchat.yaml
+  - rocketchat-notifications.yaml
   - traefik.yaml

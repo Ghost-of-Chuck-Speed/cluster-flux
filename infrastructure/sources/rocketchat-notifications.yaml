@@ -1,0 +1,30 @@
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: rocketchat
+  namespace: flux-system
+spec:
+  type: generic
+  secretRef:
+    name: rocketchat-webhook
+---
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: rocketchat-all-events
+  namespace: flux-system
+spec:
+  providerRef:
+    name: rocketchat
+  eventSeverity: info
+  eventSources:
+    - kind: GitRepository
+      name: "*"
+    - kind: Kustomization
+      name: "*"
+    - kind: HelmRepository
+      name: "*"
+    - kind: HelmChart
+      name: "*"
+    - kind: HelmRelease
+      name: "*"
