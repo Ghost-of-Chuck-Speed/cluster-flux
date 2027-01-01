@@ -5,20 +5,48 @@ metadata:
   namespace: flux-system
 spec:
   type: slack
+  username: Flux
   secretRef:
     name: rocketchat-webhook
 ---
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
 metadata:
-  name: rocketchat
+  name: rocketchat-errors
+  namespace: flux-system
+spec:
+  providerRef:
+    name: rocketchat
+  eventSeverity: error
+  eventMetadata:
+    summary: "Production Flux error"
+    cluster: production
+    repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
+  eventSources:
+    - kind: GitRepository
+      name: '*'
+    - kind: Kustomization
+      name: '*'
+    - kind: HelmRelease
+      name: '*'
+---
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: rocketchat-updates
   namespace: flux-system
 spec:
   providerRef:
     name: rocketchat
   eventSeverity: info
   eventMetadata:
+    summary: "Production Flux update"
     cluster: production
+    repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
+  inclusionList:
+    - '^Helm (install|upgrade|rollback) succeeded'
+    - '^Applied revision:'
+    - '^stored artifact for'
   eventSources:
     - kind: GitRepository
       name: '*'
