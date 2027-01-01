@@ -6,3 +6,4 @@ resources:
   - nats.yaml
   - rocketchat.yaml
   - traefik.yaml
+  - rocketchat-notifications.yaml
