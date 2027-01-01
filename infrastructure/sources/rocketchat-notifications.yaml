@@ -45,9 +45,6 @@ spec:
     repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
   inclusionList:
     - '^Helm (install|upgrade|rollback) succeeded'
-    - '^Applied revision:'
   eventSources:
-    - kind: Kustomization
-      name: '*'
     - kind: HelmRelease
       name: '*'
