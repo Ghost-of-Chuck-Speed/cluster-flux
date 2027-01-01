@@ -46,10 +46,7 @@ spec:
   inclusionList:
     - '^Helm (install|upgrade|rollback) succeeded'
     - '^Applied revision:'
-    - '^stored artifact for'
   eventSources:
-    - kind: GitRepository
-      name: '*'
     - kind: Kustomization
       name: '*'
     - kind: HelmRelease
