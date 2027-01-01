@@ -7,7 +7,7 @@ spec:
   type: slack
   username: Flux
   secretRef:
-    name: rockechat-webhook
+    name: rocketchat-webhook
 ---
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
