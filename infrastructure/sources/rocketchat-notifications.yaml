@@ -7,7 +7,7 @@ spec:
   type: slack
   username: Flux
   secretRef:
-    name: rocketchat-webhook
+    name: rockechat-webhook
 ---
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
@@ -45,6 +45,9 @@ spec:
     repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
   inclusionList:
     - '^Helm (install|upgrade|rollback) succeeded'
+    - '^Applied revision:'
   eventSources:
+    - kind: Kustomization
+      name: apps
     - kind: HelmRelease
       name: '*'
