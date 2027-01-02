@@ -1,11 +1,12 @@
-apiVersion: mongodbcommunity.mongodb.com/v1
-kind: MongoDBCommunity
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: mongodb
   namespace: rocketchat
 spec:
   members: 1
   type: ReplicaSet
+  # renovate: datasource=github-releases depName=mongodb/mongo
   version: "8.2.3"
   security:
     authentication:
@@ -25,7 +26,7 @@ spec:
     - name: rocketchat
       db: rocketchat
       passwordSecretRef:
-        name: mongodb-rocketchat-password
+        name: rocketchat-mongodb-password
       roles:
         - name: readWrite
           db: rocketchat
@@ -59,7 +60,7 @@ spec:
             - name: mongod
               resources:
                 requests:
-                  cpu: 50m
+                  cpu: 1500m
                   memory: 1Gi
                 limits:
                   cpu: 1500m
