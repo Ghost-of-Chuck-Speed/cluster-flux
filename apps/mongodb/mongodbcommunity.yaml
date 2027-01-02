@@ -6,6 +6,7 @@ metadata:
 spec:
   members: 1
   type: ReplicaSet
+  # renovate: datasource=github-releases depName=mongodb/mongo
   version: "8.2.3"
   security:
     authentication:

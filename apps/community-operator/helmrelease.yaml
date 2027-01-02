@@ -19,6 +19,7 @@ spec:
   chart:
     spec:
       chart: community-operator
+      # renovate: datasource=helm depName=community-operator registryUrl=https://mongodb.github.io/helm-charts
       version: '>=0.13.0 <1.0.0'
       sourceRef:
         kind: HelmRepository

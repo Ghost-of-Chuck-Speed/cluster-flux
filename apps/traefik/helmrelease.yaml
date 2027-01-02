@@ -17,6 +17,7 @@ spec:
   chart:
     spec:
       chart: traefik
+      # renovate: datasource=helm depName=traefik registryUrl=https://helm.traefik.io/traefik
       version: '>=43.3.0 <44.0.0'
       sourceRef:
         kind: HelmRepository
