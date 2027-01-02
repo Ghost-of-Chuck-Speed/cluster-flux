@@ -15,6 +15,7 @@ spec:
     spec:
       containers:
         - name: redis
+          # renovate: datasource=docker depName=cgr.dev/chainguard/redis
           image: cgr.dev/chainguard/redis:latest
           imagePullPolicy: Always
           ports:
