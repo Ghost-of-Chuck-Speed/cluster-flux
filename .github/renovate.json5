@@ -1,0 +1,74 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  extends: [
+    "config:recommended",
+    ":dependencyDashboard",
+  ],
+
+  labels: ["dependencies"],
+
+  // Dependencies are explicitly annotated in the manifests so the custom
+  // managers below have a single, visible source of truth. Disable the
+  // built-in managers that would otherwise extract the same dependencies.
+  flux: {
+    enabled: false,
+  },
+  kubernetes: {
+    enabled: false,
+  },
+
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Track Helm chart versions from renovate annotations",
+      managerFilePatterns: ["/^apps\\/.*\\.yaml$/"],
+      matchStrings: [
+        "# renovate: datasource=helm depName=(?<depName>\\S+) registryUrl=(?<registryUrl>\\S+)\\s*\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
+      ],
+      datasourceTemplate: "helm",
+      versioningTemplate: "helm",
+    },
+    {
+      customType: "regex",
+      description: "Track container images from renovate annotations",
+      managerFilePatterns: ["/^apps\\/.*\\.yaml$/"],
+      matchStrings: [
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\n\\s*image:\\s*\\S+:(?<currentValue>[^\\s\"]+)",
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\n\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"",
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "docker",
+    },
+    {
+      customType: "regex",
+      description: "Track the MongoDB server version from its renovate annotation",
+      managerFilePatterns: ["/^apps\\/mongodb\\/mongodbcommunity\\.yaml$/"],
+      matchStrings: [
+        "# renovate: datasource=github-releases depName=(?<depName>\\S+)\\s*\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
+      ],
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^r(?<version>.*)$",
+      versioningTemplate: "semver",
+    },
+  ],
+
+  packageRules: [
+    {
+      description: "Label Helm chart updates",
+      matchDatasources: ["helm"],
+      addLabels: ["helm"],
+    },
+    {
+      description: "Label container image updates",
+      matchDatasources: ["docker"],
+      addLabels: ["container-image"],
+    },
+    {
+      description: "Track floating latest image tags by digest",
+      matchDatasources: ["docker"],
+      matchCurrentValue: "latest",
+      pinDigests: true,
+    },
+  ],
+}
