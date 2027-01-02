@@ -17,6 +17,7 @@ spec:
         - name: dockerhub-creds
       containers:
         - name: smtp-relay
+          # renovate: datasource=docker depName=docker.io/chuckspeed/smtp-relay
           image: docker.io/chuckspeed/smtp-relay:latest
           imagePullPolicy: Always
           ports:
