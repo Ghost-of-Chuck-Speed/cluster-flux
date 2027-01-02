@@ -16,6 +16,7 @@ spec:
   chart:
     spec:
       chart: metrics-server
+      # renovate: datasource=helm depName=metrics-server registryUrl=https://kubernetes-sigs.github.io/metrics-server/
       version: '>=3.14.0 <4.0.0'
       sourceRef:
         kind: HelmRepository
