@@ -18,7 +18,7 @@ spec:
       containers:
         - name: smtp-relay
           # renovate: datasource=docker depName=docker.io/chuckspeed/smtp-relay
-          image: docker.io/chuckspeed/smtp-relay:latest
+          image: docker.io/chuckspeed/smtp-relay:v1.0.1
           imagePullPolicy: Always
           ports:
             - containerPort: 2525
