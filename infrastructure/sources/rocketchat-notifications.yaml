@@ -45,9 +45,28 @@ spec:
     repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
   inclusionList:
     - '^Helm (install|upgrade|rollback) succeeded'
+  eventSources:
+    - kind: HelmRelease
+      name: '*'
+---
+# Kustomization/apps emits "Applied revision: ..." after applying a revision.
+# This covers commits that change the rocket-pal image tag. The event does not
+# identify which image changed, so other apps revisions also match this alert.
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: rocketchat-apps-updates
+  namespace: flux-system
+spec:
+  providerRef:
+    name: rocketchat
+  eventSeverity: info
+  eventMetadata:
+    summary: "Production apps revision applied"
+    cluster: production
+    repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
+  inclusionList:
     - '^Applied revision:'
   eventSources:
     - kind: Kustomization
       name: apps
-    - kind: HelmRelease
-      name: '*'
