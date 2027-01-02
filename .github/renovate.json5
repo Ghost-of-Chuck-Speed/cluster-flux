@@ -24,18 +24,20 @@
       description: "Track Helm chart versions from renovate annotations",
       managerFilePatterns: ["/^apps\\/.*\\.yaml$/"],
       matchStrings: [
-        "# renovate: datasource=helm depName=(?<depName>\\S+) registryUrl=(?<registryUrl>\\S+)\\s*\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
+        "# renovate: datasource=helm depName=(?<depName>\\S+) registryUrl=(?<registryUrl>\\S+)\\s*\\r?\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
       ],
       datasourceTemplate: "helm",
       versioningTemplate: "helm",
     },
     {
       customType: "regex",
-      description: "Track container images from renovate annotations",
+      description: "Track annotated container image references and Helm value tags",
       managerFilePatterns: ["/^apps\\/.*\\.yaml$/"],
       matchStrings: [
-        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\n\\s*image:\\s*\\S+:(?<currentValue>[^\\s\"]+)",
-        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\n\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"",
+        // image: registry.example.com/namespace/image:tag
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\r?\\n\\s*image:\\s*\\S+:(?<currentValue>[^\\s\"@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+        // image:\n  repository: registry.example.com/namespace/image\n  tag: "tag"
+        "# renovate: datasource=docker depName=(?<depName>\\S+)\\s*\\r?\\n\\s*repository:\\s*\\S+\\s*\\r?\\n\\s*tag:\\s*\"(?<currentValue>[^\"]+)\"",
       ],
       datasourceTemplate: "docker",
       versioningTemplate: "docker",
@@ -45,7 +47,7 @@
       description: "Track the MongoDB server version from its renovate annotation",
       managerFilePatterns: ["/^apps\\/mongodb\\/mongodbcommunity\\.yaml$/"],
       matchStrings: [
-        "# renovate: datasource=github-releases depName=(?<depName>\\S+)\\s*\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
+        "# renovate: datasource=github-releases depName=(?<depName>\\S+)\\s*\\r?\\n\\s*version:\\s*\"(?<currentValue>[^\"]+)\"",
       ],
       datasourceTemplate: "github-releases",
       extractVersionTemplate: "^r(?<version>.*)$",
