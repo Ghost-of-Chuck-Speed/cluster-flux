@@ -1,0 +1,53 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Renovate's recommended preset enables the built-in Flux, Kubernetes,
+  // Docker, GitHub Actions, and other dependency managers as applicable.
+  extends: [
+    "config:recommended",
+    ":dependencyDashboard",
+  ],
+
+  labels: ["dependencies"],
+
+  // Built-in managers cover Flux HelmRelease chart versions and standard
+  // Kubernetes container images. These managers cover versions embedded in
+  // Helm values and custom resources, which do not use those standard layouts.
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Track the Rocket.Chat server image in HelmRelease values",
+      managerFilePatterns: ["/^apps/rocketchat/helmrelease\\.yaml$/"],
+      matchStrings: [
+        "image:\\s*\\n\\s*repository:\\s*(?<depName>[^\\s]+)\\s*\\n\\s*tag:\\s*\"?(?<currentValue>[^\"\\s]+)\"?",
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "docker",
+    },
+    {
+      customType: "regex",
+      description: "Track the MongoDB server version in MongoDBCommunity",
+      managerFilePatterns: ["/^apps/mongodb/mongodbcommunity\\.yaml$/"],
+      matchStrings: [
+        "type:\\s*ReplicaSet\\s*\\n\\s*version:\\s*\"?(?<currentValue>[^\"\\s]+)\"?",
+      ],
+      depNameTemplate: "mongodb/mongodb",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^r(?<version>.*)$",
+      versioningTemplate: "semver",
+    },
+  ],
+
+  packageRules: [
+    {
+      description: "Label Flux Helm chart updates",
+      matchManagers: ["flux"],
+      addLabels: ["flux"],
+    },
+    {
+      description: "Label container image updates",
+      matchDatasources: ["docker"],
+      addLabels: ["container-image"],
+    },
+  ],
+}
