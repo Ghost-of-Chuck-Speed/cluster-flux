@@ -19,6 +19,7 @@ spec:
   chart:
     spec:
       chart: rocketchat
+      # renovate: datasource=helm depName=rocketchat registryUrl=https://rocketchat.github.io/helm-charts
       version: '>=7.1.0 <8.0.0'
       sourceRef:
         kind: HelmRepository
@@ -40,6 +41,7 @@ spec:
   values:
     image:
       repository: docker.io/rocketchat/rocket.chat
+      # renovate: datasource=docker depName=docker.io/rocketchat/rocket.chat
       tag: "9.1.3"
       pullPolicy: Always
     imagePullSecrets:
