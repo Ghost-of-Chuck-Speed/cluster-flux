@@ -18,7 +18,7 @@ spec:
       containers:
         - name: rocket-pal
           # renovate: datasource=docker depName=docker.io/chuckspeed/rocket-pal
-          image: docker.io/chuckspeed/rocket-pal:v1.0.5-rc3
+          image: docker.io/chuckspeed/rocket-pal:v1.0.5
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
