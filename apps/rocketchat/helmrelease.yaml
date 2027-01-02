@@ -42,7 +42,7 @@ spec:
     image:
       # renovate: datasource=docker depName=docker.io/rocketchat/rocket.chat
       repository: docker.io/rocketchat/rocket.chat
-      tag: "9.1.3"
+      tag: "9.1.4"
       pullPolicy: Always
     imagePullSecrets:
       - name: dockerhub-creds
