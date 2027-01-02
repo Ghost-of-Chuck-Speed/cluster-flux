@@ -51,3 +51,22 @@ spec:
       name: apps
     - kind: HelmRelease
       name: '*'
+---
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: rocket-pal-image-updates
+  namespace: flux-system
+spec:
+  providerRef:
+    name: rocketchat
+  eventSeverity: info
+  eventMetadata:
+    summary: "New rocket-pal image available"
+    cluster: production
+    repository: "[cluster-flux](https://github.com/Ghost-of-Chuck-Speed/cluster-flux)"
+  inclusionList:
+    - "^Latest image tag for 'flux-system/rocket-pal' resolved to"
+  eventSources:
+    - kind: ImagePolicy
+      name: rocket-pal
