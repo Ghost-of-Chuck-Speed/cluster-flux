@@ -1,5 +1,5 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: mongodbcommunity.mongodb.com/v1
+kind: MongoDBCommunity
 metadata:
   name: mongodb
   namespace: rocketchat
@@ -60,7 +60,7 @@ spec:
             - name: mongod
               resources:
                 requests:
-                  cpu: 1500m
+                  cpu: 50m
                   memory: 1Gi
                 limits:
                   cpu: 1500m
